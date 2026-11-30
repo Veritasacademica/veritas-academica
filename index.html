@@ -83,11 +83,14 @@
 
 <main>
 
-<section class="hero" id="inicio">
+<section class="hero hero-noche" id="inicio">
+    <div class="hero-aurora" aria-hidden="true"></div>
+    <div class="hero-foco" aria-hidden="true"></div>
+    <div class="hero-polvo" aria-hidden="true"></div>
     <div class="hero-texto">
         <span class="etiqueta">Rigor académico para alcanzar tus metas</span>
 
-        <h1>Asesoría de tesis y corrección académica en <em>Guatemala</em></h1>
+        <h1><span class="pal" style="--i:0">Asesoría</span> <span class="pal" style="--i:1">de</span> <span class="pal" style="--i:2">tesis</span> <span class="pal" style="--i:3">y</span> <span class="pal" style="--i:4">corrección</span> <span class="pal" style="--i:5">académica</span> <span class="pal" style="--i:6">en</span> <em class="pal" style="--i:7">Guatemala<svg class="trazo" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 17 C 70 7, 150 5, 210 10 S 282 18, 296 7" pathLength="1"/></svg></em></h1>
 
         <p>
             Acompañamos a estudiantes, investigadores y profesionales en el desarrollo de tesis,
@@ -199,20 +202,36 @@
     </div>
 </section>
 
-<section class="seccion" id="proceso">
-    <div class="titulo-seccion reveal">
-        <span>Proceso</span>
-        <h2>Cómo trabajamos</h2>
-        <p>Un proceso claro para que sepas qué esperar en cada etapa.</p>
-    </div>
+<section class="proceso-cine" id="proceso" aria-labelledby="titulo-proceso" style="--pasos:5">
+    <div class="cine-fijo">
+        <div class="cine-marco">
+            <div class="cine-intro">
+                <span class="cine-sobretitulo">Proceso</span>
+                <h2 id="titulo-proceso">Cómo trabajamos</h2>
+                <p>Un proceso claro para que sepas qué esperar en cada etapa.</p>
+            </div>
 
-    <div class="timeline" id="timeline">
-        <div class="timeline-linea" aria-hidden="true"></div>
-        <div class="paso reveal"><span>1</span><h3>Consulta inicial</h3><p>Nos explicas qué necesitas.</p></div>
-        <div class="paso reveal" style="--retraso:.12s"><span>2</span><h3>Cotización</h3><p>Definimos alcance, tiempo y precio.</p></div>
-        <div class="paso reveal" style="--retraso:.24s"><span>3</span><h3>Aceptación</h3><p>Confirmas condiciones y forma de pago.</p></div>
-        <div class="paso reveal" style="--retraso:.36s"><span>4</span><h3>Desarrollo</h3><p>Trabajamos con seguimiento y orden.</p></div>
-        <div class="paso reveal" style="--retraso:.48s"><span>5</span><h3>Entrega</h3><p>Recibes el resultado final y revisiones acordadas.</p></div>
+            <div class="cine-fotos" aria-hidden="true">
+                <img class="activa" src="img/asesoria.webp" alt="" width="900" height="600" loading="lazy" decoding="async">
+                <img src="img/tesis.webp" alt="" width="1400" height="934" loading="lazy" decoding="async">
+                <img src="img/pluma.webp" alt="" width="1600" height="1201" loading="lazy" decoding="async">
+                <img src="img/estudiante.webp" alt="" width="1600" height="1067" loading="lazy" decoding="async">
+                <img src="img/graduacion.webp" alt="" width="1400" height="933" loading="lazy" decoding="async">
+            </div>
+
+            <ol class="cine-pasos">
+                <li class="cine-paso activo"><span class="cine-num">01</span><h3>Consulta inicial</h3><p>Nos explicas qué necesitas.</p></li>
+                <li class="cine-paso"><span class="cine-num">02</span><h3>Cotización</h3><p>Definimos alcance, tiempo y precio.</p></li>
+                <li class="cine-paso"><span class="cine-num">03</span><h3>Aceptación</h3><p>Confirmas condiciones y forma de pago.</p></li>
+                <li class="cine-paso"><span class="cine-num">04</span><h3>Desarrollo</h3><p>Trabajamos con seguimiento y orden.</p></li>
+                <li class="cine-paso"><span class="cine-num">05</span><h3>Entrega</h3><p>Recibes el resultado final y revisiones acordadas.</p></li>
+            </ol>
+
+            <div class="cine-barra" aria-hidden="true">
+                <div class="cine-riel"><div class="cine-relleno"></div></div>
+                <ol class="cine-puntos"><li class="activo">1</li><li>2</li><li>3</li><li>4</li><li>5</li></ol>
+            </div>
+        </div>
     </div>
 </section>
 

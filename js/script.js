@@ -111,6 +111,93 @@ configurarEnlacesWhatsApp();
 configurarMenu();
 configurarDesplazamiento();
 configurarApariciones();
+configurarPortadaNoche();
+configurarProcesoCine();
+
+// Portada nocturna: polvo dorado que sube y un brillo que sigue al ratón (solo en computadora).
+function configurarPortadaNoche() {
+    const portada = document.querySelector('.hero-noche');
+    if (!portada || movimientoReducido) return;
+
+    const polvo = portada.querySelector('.hero-polvo');
+    if (polvo) {
+        const cantidad = window.innerWidth < 620 ? 12 : 22;
+        for (let i = 0; i < cantidad; i++) {
+            const p = document.createElement('i');
+            const t = (1.5 + Math.random() * 2.5).toFixed(1);
+            p.style.cssText = `--x:${(Math.random() * 100).toFixed(1)}%;--t:${t}px;--d:${(12 + Math.random() * 14).toFixed(1)}s;--r:-${(Math.random() * 20).toFixed(1)}s;--o:${(.35 + Math.random() * .5).toFixed(2)};--deriva:${(Math.random() * 60 - 30).toFixed(0)}px`;
+            polvo.appendChild(p);
+        }
+    }
+
+    const foco = portada.querySelector('.hero-foco');
+    if (foco && window.matchMedia('(hover: hover)').matches) {
+        let pendiente = false, ultimo;
+        portada.addEventListener('pointermove', e => {
+            ultimo = e;
+            if (pendiente) return;
+            pendiente = true;
+            requestAnimationFrame(() => {
+                pendiente = false;
+                const caja = portada.getBoundingClientRect();
+                foco.style.setProperty('--mx', `${ultimo.clientX - caja.left}px`);
+                foco.style.setProperty('--my', `${ultimo.clientY - caja.top}px`);
+            });
+        });
+    }
+}
+
+// Proceso «de película»: la sección se queda fija y los pasos cambian al bajar.
+// Sin JavaScript o con «reducir movimiento» se ve como una lista normal.
+function configurarProcesoCine() {
+    const seccion = document.querySelector('.proceso-cine');
+    if (!seccion || movimientoReducido) return;
+    document.documentElement.classList.add('cine');
+
+    const cabecera = document.querySelector('.header');
+    const fijo = seccion.querySelector('.cine-fijo');
+    const pasos = [...seccion.querySelectorAll('.cine-paso')];
+    const fotos = [...seccion.querySelectorAll('.cine-fotos img')];
+    const puntos = [...seccion.querySelectorAll('.cine-puntos li')];
+    const total = pasos.length;
+    let actual = -1, pendiente = false, altoCabecera = 0;
+
+    const marcar = i => {
+        if (i === actual) return;
+        actual = i;
+        pasos.forEach((p, n) => { p.classList.toggle('activo', n === i); p.classList.toggle('antes', n < i); });
+        fotos.forEach((f, n) => f.classList.toggle('activa', n === i));
+        puntos.forEach((p, n) => { p.classList.toggle('activo', n === i); p.classList.toggle('hecho', n < i); });
+    };
+
+    const actualizar = () => {
+        pendiente = false;
+        const alto = cabecera ? cabecera.offsetHeight : 0;
+        if (alto !== altoCabecera) {
+            altoCabecera = alto;
+            document.documentElement.style.setProperty('--cab', `${alto}px`);
+        }
+        const caja = seccion.getBoundingClientRect();
+        const recorrido = caja.height - fijo.offsetHeight;
+        const avance = Math.min(1, Math.max(0, (alto - caja.top) / recorrido));
+        seccion.style.setProperty('--avance', avance.toFixed(4));
+        marcar(Math.min(total - 1, Math.floor(avance * total)));
+    };
+    const programar = () => { if (!pendiente) { pendiente = true; requestAnimationFrame(actualizar); } };
+
+    // Las fotos se cargan un poco antes de llegar, para que el cambio sea limpio.
+    const precargar = new IntersectionObserver(entradas => {
+        if (entradas.some(e => e.isIntersecting)) {
+            fotos.forEach(f => { f.loading = 'eager'; });
+            precargar.disconnect();
+        }
+    }, { rootMargin: '600px 0px' });
+    precargar.observe(seccion);
+
+    window.addEventListener('scroll', programar, { passive: true });
+    window.addEventListener('resize', programar);
+    actualizar();
+}
 
 // ---------- Formulario de contacto ----------
 function obtenerValor(id) {
